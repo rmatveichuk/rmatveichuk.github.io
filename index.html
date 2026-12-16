@@ -78,7 +78,12 @@
                   sizes="(max-width: 660px) 92vw, (max-width: 1760px) 30vw, 540px" width="2160" height="1704" loading="lazy" decoding="async"
                   alt="A faceted grey building meets the pavement at an urban street corner.">
               </a>
-              <figcaption><span class="work-title">Urban Corner</span><small class="meta">Street view</small></figcaption>
+              <figcaption>
+                <span class="work-title" data-title="Urban Corner · Street view">Urban Corner</span>
+                <a class="alternate-view meta" id="urban-corner-mural" href="images/22970-mural.webp"
+                  data-title="Urban Corner · Mural view"
+                  data-alt="A red brick entrance and a grey chequered facade stand beside a bird mural on a dark brick wall.">View second angle</a>
+              </figcaption>
             </figure>
             <figure id="office-building" style="--ratio: 1.33333">
               <a class="image-link" href="images/54812-office.webp" aria-label="Enlarge Office Building">
@@ -157,7 +162,7 @@
   </dialog>
   <script>
     const dialog = document.querySelector('dialog');
-    const views = [...document.querySelectorAll('.gallery figure a')];
+    const views = [...document.querySelectorAll('.gallery .image-link, .gallery .alternate-view')];
     const openViewer = document.querySelector('.open-viewer');
     const fullImage = document.getElementById('full-image');
     const title = document.getElementById('viewer-title');
@@ -170,9 +175,9 @@
       const link = views[position];
       const caption = link.closest('figure').querySelector('figcaption');
       fullImage.src = link.href;
-      fullImage.alt = link.querySelector('img').alt;
+      fullImage.alt = link.dataset.alt || link.querySelector('img').alt;
       const heading = caption.querySelector('.work-title');
-      title.textContent = heading.dataset.title || heading.textContent;
+      title.textContent = link.dataset.title || heading.dataset.title || heading.textContent;
       viewerCredit.textContent = caption.querySelector('.work-credit')?.textContent || '';
       viewerCredit.hidden = !viewerCredit.textContent;
       count.textContent = (position + 1) + ' / ' + views.length;
